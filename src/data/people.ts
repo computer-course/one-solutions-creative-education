@@ -108,9 +108,9 @@ export const people: Person[] = [
     focus: ["Social media", "Content"],
   },
   {
-    id: "gulasha",
-    name: "Mr. Gulasha",
-    photo: "/images/people/gulasha.jpg",
+    id: "gulshan",
+    name: "Mr. Gulshan Kumar",
+    photo: "/images/people/gulshan.png",
     photoPosition: "50% 20%",
     title: "Web Developer",
     department: "it",
