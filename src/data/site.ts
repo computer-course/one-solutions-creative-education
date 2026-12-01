@@ -6,7 +6,7 @@
 export const site = {
   name: "One Solutions Creative For Education",
   shortName: "One Solutions Creative",
-  parent: { name: "One Solution Creative", url: "" }, // main company website URL (empty = no link)
+  parent: { name: "One Solution Creative", url: "https://onesolutioncreative.com" }, // main company website URL (empty = no link)
   legalName: "", // Official registered company name, if different
   tagline: "One Partner for Every Campus Goal.",
   secondaryTagline: "Technology, Admissions & Reputation — Connected.",
@@ -15,12 +15,12 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 
   // --- Verified company details (empty = hidden) ---
-  yearEstablished: "",
+  yearEstablished: "2026",
   registration: "", // e.g. CIN / GST / registration number
-  email: "",
-  phone: "",
-  whatsapp: "", // digits only with country code, e.g. 919876543210
-  address: "",
+  email: "info@onesolutioncreative.in",
+  phone: "9511595855",
+  whatsapp: "919511595855", // digits only with country code, e.g. 919876543210
+  address: "Abu Road, Sirohi, Rajasthan - 307026",
   recruitmentEmail: "",
 
   social: {

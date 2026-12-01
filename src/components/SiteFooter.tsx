@@ -45,6 +45,7 @@ export function SiteFooter() {
             <li><Link href="/courses">Courses</Link></li>
             <li><Link href="/institutions">Institutions</Link></li>
             <li><Link href="/work">Our Work</Link></li>
+            <li><Link href="https://onesolutioncreative.com" className="link-arrow">Global <Icon name="arrow" size={16} /></Link></li>
           </ul>
         </nav>
         <div>
