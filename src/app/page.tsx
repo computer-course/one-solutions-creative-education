@@ -1,166 +1,181 @@
 import Link from "next/link";
-import { IndustryCard, LeadershipProfile } from "@/components/Cards";
-import { HomeScene } from "@/components/HomeScene";
+import type { ReactNode } from "react";
+import { Faq } from "@/components/Basics";
+import { LeadershipProfile } from "@/components/Cards";
+import { CourseFinder } from "@/components/CourseFinder";
 import { Icon } from "@/components/Icon";
 import { Mockup } from "@/components/Mockup";
-import { ScrollFx } from "@/components/ScrollFx";
-import { reasons } from "@/data/company";
+import { ServiceShowcase } from "@/components/ServiceShowcase";
+import { guidanceSteps, reasons } from "@/data/company";
 import { allCourses, courseGroups } from "@/data/courses";
 import { industries } from "@/data/industries";
 import { featuredProjects } from "@/data/projects";
 import { homeServices, services, workflow } from "@/data/services";
+import { site } from "@/data/site";
 import { leadersAt } from "@/data/teams";
 
-const ticker = ["Websites", "Campus ERP", "LMS", "SEO", "Graphics", "Social Media", "Admissions", "NAAC", "NIRF", "Course Guidance"];
+const faqs = [
+  {
+    q: "Can you guarantee admission numbers, NAAC grades or NIRF ranks?",
+    a: "No. Admissions, grades and ranks depend on students, the market and the accrediting and ranking bodies. We commit to tracked campaigns, well-organised data and clear reports.",
+  },
+  {
+    q: "Who owns our leads and ad accounts?",
+    a: "You do. Leads sit in accounts and systems you control, and campaigns run in ad accounts owned by your institution.",
+  },
+  {
+    q: "Do we have to start with every service?",
+    a: "No. Most ERP projects begin with admissions and fees and grow in phases. Scope, calendar and deliverables are agreed in writing before work starts.",
+  },
+  {
+    q: "Can our staff update the website ourselves?",
+    a: "Yes. We set up content management for notices, events and pages, and train your team to use it.",
+  },
+  {
+    q: "Do you guarantee a seat in a course?",
+    a: "No. Admission to regulated courses happens only through the prescribed entrance examinations, counselling and each institution's rules. We provide guidance and support, never a guaranteed seat.",
+  },
+];
 
-function Heading({ eyebrow, title, text, href, label }: { eyebrow: string; title: React.ReactNode; text?: string; href?: string; label?: string }) {
+const assurances = [
+  "Scope, timeline and deliverables agreed in writing",
+  "Your leads and ad accounts stay with you",
+  "Support through the year, not only admission season",
+];
+
+function Head({ title, text, href, label }: { title: ReactNode; text?: string; href?: string; label?: string }) {
   return (
-    <div className="h-heading" data-fx="title">
-      <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h2>{title}</h2>
-        {text && <p className="lead">{text}</p>}
-      </div>
-      {href && <Link href={href} className="link-arrow">{label} <Icon name="arrow" size={16} /></Link>}
+    <div className="hp-head">
+      <h2>{title}</h2>
+      {(text || href) && (
+        <div className="hp-head-side">
+          {text && <p>{text}</p>}
+          {href && <Link href={href} className="link-arrow">{label} <Icon name="arrow" size={16} /></Link>}
+        </div>
+      )}
     </div>
   );
 }
 
 export default function HomePage() {
+  const courseCount = allCourses().length;
   const leaders = [...leadersAt("founder"), ...leadersAt("patron"), ...leadersAt("co-founder")].slice(0, 4);
-  const work = featuredProjects();
-  return (
-    <div className="home">
-      <HomeScene />
-      <ScrollFx />
+  const work = featuredProjects().slice(0, 3);
+  const phone = site.phone.replace(/\s/g, "");
 
-      {/* Hero — graduation cap */}
-      <section className="h-hero" data-scene="0">
-        <div className="container">
-          <div className="h-hero-copy">
-            <p className="eyebrow">One Partner for Every Campus Goal</p>
-            <h1>Stronger Campuses.<br /><em>Brighter Admissions.</em><br />One Partner.</h1>
-            <p className="lead">
-              Websites, ERP, SEO, graphics, social media, NAAC &amp; NIRF data support and admissions for universities,
-              colleges and schools — plus course guidance for students.
+  return (
+    <div className="hp-page">
+      {/* Hero */}
+      <section className="hp-hero" aria-labelledby="hp-title">
+        <div className="container hp-hero-inner">
+          <div className="hp-hero-copy">
+            <h1 id="hp-title">Everything a campus needs to reach its students</h1>
+            <p className="hp-lead">
+              We build websites and campus systems, run admission campaigns and organise NAAC and NIRF data for universities,
+              colleges and schools. Students get course guidance from the same team.
             </p>
             <div className="btn-row">
-              <Link href="/contact" className="btn btn-primary btn-lg">Talk to Our Team <Icon name="arrow" size={18} /></Link>
-              <Link href="/courses" className="btn btn-secondary btn-lg">Explore Courses</Link>
+              <Link href="/contact" className="btn btn-primary btn-lg">Talk to our team</Link>
+              <a href="#services" className="btn btn-secondary btn-lg">See our services</a>
             </div>
-            <ul className="hero-tags" aria-label="Who we serve">
-              {["Universities", "Colleges", "Schools", "Students"].map((t) => <li key={t}><Icon name="check" size={16} />{t}</li>)}
+            <ul className="hp-assure">
+              {assurances.map((t) => (
+                <li key={t}><Icon name="check" size={18} />{t}</li>
+              ))}
+            </ul>
+          </div>
+          <CourseFinder />
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="hp-sec" id="services" aria-label="Services for institutions">
+        <div className="container">
+          <Head
+            title="One team for your website, systems and admissions"
+            text="Pick a service to see what we deliver. Every project starts with a written scope, so you know what you are getting."
+            href="/services"
+            label={`All ${services.length} services`}
+          />
+          <ServiceShowcase items={homeServices} />
+          <div className="hp-serve">
+            <p>We work with</p>
+            <ul>
+              {industries.map((ind) => (
+                <li key={ind.slug}><Link href={`/institutions#${ind.slug}`} className="chip">{ind.name}</Link></li>
+              ))}
             </ul>
           </div>
         </div>
-        <a href="#services" className="scroll-cue" aria-label="Scroll to services"><span /></a>
       </section>
 
-      <div className="ticker" role="img" aria-label="Websites, campus ERP, LMS, SEO, graphics, social media, admissions, NAAC, NIRF and course guidance">
-        <div className="ticker-track" aria-hidden="true">
-          {[...ticker, ...ticker].map((t, i) => <span key={i}>{t}</span>)}
-        </div>
-      </div>
-
-      {/* Services — open book, stacked cards */}
-      <section className="section h-section" id="services" data-scene="1">
+      {/* Courses */}
+      <section className="hp-sec hp-sec--tint" aria-label="Courses">
         <div className="container">
-          <Heading eyebrow="For institutions" title={<>Everything your campus<br />needs to grow.</>} href="/services" label={`All ${services.length} services`} />
-          <div className="stack-cards">
-            {homeServices.map((s, i) => (
-              <article className="stack-card" key={s.slug} style={{ ["--i" as string]: i }}>
-                <div className="stack-copy">
-                  <span className="stack-num">{String(i + 1).padStart(2, "0")}<i>/ {String(homeServices.length).padStart(2, "0")}</i></span>
-                  <h3>{s.homeTitle}</h3>
-                  <p>{s.summary}</p>
-                  <div className="chips">{s.deliverables.slice(0, 4).map((d) => <span className="chip" key={d}>{d}</span>)}</div>
-                  <Link href={`/services/${s.slug}`} className="btn btn-secondary">Explore <Icon name="arrow" size={18} /></Link>
-                </div>
-                <Mockup kind={s.visual} label={`${s.name} illustration`} />
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Courses — helix, tilt tiles */}
-      <section className="section h-section" data-scene="2">
-        <div className="container">
-          <Heading eyebrow="For students" title={<>{allCourses().length} courses.<br />{courseGroups.length} groups. <span className="grad">One guide.</span></>} href="/courses" label="Browse all courses" />
-          <div className="grid grid-3">
-            {courseGroups.slice(0, 9).map((g, i) => (
-              <div key={g.slug} data-fx="tilt" data-fx-delay={i % 3}>
-                <Link href={`/courses#${g.slug}`} className="group-tile" data-tilt>
-                  <div className="top"><span className="icon-chip lg"><Icon name={g.icon} size={24} /></span><span className="num">{String(g.courses.length).padStart(2, "0")}</span></div>
-                  <h3>{g.name}</h3>
-                  <p>{g.intro}</p>
-                  <div className="chips">{g.courses.slice(0, 4).map((c) => <span className="chip" key={c.name}>{c.name}</span>)}</div>
+          <Head
+            title={`${courseCount} courses across ${courseGroups.length} fields`}
+            text="Each course lists its typical duration and eligibility. Counsellors help you compare options and apply."
+            href="/courses"
+            label="Browse all courses"
+          />
+          <ul className="hp-fields" style={{ ["--rows" as string]: Math.ceil(courseGroups.length / 2) }}>
+            {courseGroups.map((g, i) => (
+              <li key={g.slug}>
+                <Link href={`/courses#${g.slug}`} className="hp-field" style={{ ["--tone" as string]: `var(--tone-${(i % 5) + 1})` }}>
+                  <span className="hp-field-icon"><Icon name={g.icon} size={22} /></span>
+                  <span className="hp-field-main">
+                    <strong>{g.name}</strong>
+                    <small>{g.courses.slice(0, 4).map((c) => c.name).join(", ")}</small>
+                  </span>
+                  <span className="hp-field-count"><b>{g.courses.length}</b> courses</span>
+                  <Icon name="arrow" size={18} className="hp-field-go" />
                 </Link>
-              </div>
+              </li>
             ))}
+          </ul>
+
+          <div className="hp-guide">
+            <div className="hp-guide-head">
+              <h3>How guidance works</h3>
+              <Link href="/contact" className="link-arrow">Talk to a counsellor <Icon name="arrow" size={16} /></Link>
+            </div>
+            <ol>
+              {guidanceSteps.map((s, i) => (
+                <li key={s.step}>
+                  <span className="hp-n">{i + 1}</span>
+                  <h4>{s.step}</h4>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-      {/* Institutions — campus building */}
-      <section className="section h-section" data-scene="3">
+      {/* Why us */}
+      <section className="hp-sec" aria-label="Why institutions work with us">
         <div className="container">
-          <Heading eyebrow="Who we serve" title={<>Every kind of campus.</>} href="/institutions" label="All institutions" />
-          <div className="grid grid-3">
-            {industries.map((ind, i) => (
-              <div key={ind.slug} data-fx="tilt" data-fx-delay={i % 3}><IndustryCard industry={ind} /></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Work — horizontal gallery */}
-      <section className="hscroll" data-scene="3" aria-label="Featured work">
-        <div className="hscroll-pin">
-          <div className="container">
-            <Heading eyebrow="Our work" title="Selected concepts." text="Illustrative concept projects. Institution case studies appear here with permission." href="/work" label="View all work" />
-          </div>
-          <div className="hscroll-track">
-            {work.map((p, i) => (
-              <Link href="/work" className="work-slide" key={p.slug}>
-                <div className="project-visual">
-                  <Mockup kind={p.visual} label={`${p.title} preview`} />
-                  {p.concept && <span className="badge">Concept</span>}
-                </div>
-                <div className="work-meta">
-                  <span className="stack-num">{String(i + 1).padStart(2, "0")}</span>
-                  <div><p className="eyebrow">{p.industry}</p><h3>{p.title}</h3></div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why — rising bars */}
-      <section className="section h-section" data-scene="4">
-        <div className="container">
-          <Heading eyebrow="Why institutions choose us" title={<>One team accountable<br />for the whole picture.</>} />
-          <div className="grid grid-3 why-grid">
-            {reasons.map((r, i) => (
-              <div className="feature" key={r.title} data-fx="tilt" data-fx-delay={i % 3} data-tilt>
+          <Head title="Why institutions work with us" text="One team accountable for the whole picture, from the prospectus to the portal." />
+          <ul className="hp-why">
+            {reasons.map((r) => (
+              <li key={r.title}>
                 <span className="icon-chip"><Icon name={r.icon} /></span>
                 <h3>{r.title}</h3>
                 <p>{r.text}</p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="section h-section" data-scene="4">
+      {/* Process */}
+      <section className="hp-sec hp-sec--night" aria-label="How a project runs">
         <div className="container">
-          <Heading eyebrow="How we work" title="Discover. Plan. Build. Improve." />
-          <ol className="flow" data-progress>
+          <Head title="How a project runs" text="Every project moves through the same four stages, so you always know what comes next." />
+          <ol className="hp-steps">
             {workflow.map((s, i) => (
-              <li key={s.step} style={{ ["--n" as string]: i }}>
-                <span className="step-dot"><Icon name={s.icon} size={22} /></span>
-                <span className="step-num">{String(i + 1).padStart(2, "0")}</span>
+              <li key={s.step}>
+                <span className="hp-n">{i + 1}</span>
                 <h3>{s.step}</h3>
                 <p>{s.text}</p>
               </li>
@@ -169,36 +184,88 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Work */}
+      <section className="hp-sec" aria-label="Selected work">
+        <div className="container">
+          <Head
+            title="Selected concepts"
+            text="Illustrative projects that show how we approach each service. Case studies from institutions appear here with their permission."
+            href="/work"
+            label="View all work"
+          />
+          <ul className="hp-work">
+            {work.map((p) => (
+              <li key={p.slug}>
+                <Link href="/work" className="hp-work-card">
+                  <div className="project-visual">
+                    <Mockup kind={p.visual} label={`${p.title} preview`} />
+                    {p.concept && <span className="badge">Concept</span>}
+                  </div>
+                  <div className="hp-work-body">
+                    <small>{p.industry}</small>
+                    <h3>{p.title}</h3>
+                    <p>{p.objective}</p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Leadership */}
       {leaders.length > 0 && (
-        <section className="section h-section">
-          <div className="container leader-preview" data-count={leaders.length}>
-            <div data-fx="title">
-              <div>
-                <p className="eyebrow">Leadership</p>
-                <h2 className="h-title">Guided by people who care about education.</h2>
-              </div>
-              <div className="btn-row">
-                <Link href="/leadership" className="btn btn-secondary">Meet Our Leadership <Icon name="arrow" size={18} /></Link>
-              </div>
+        <section className="hp-sec hp-sec--tint" aria-label="Leadership">
+          <div className="container hp-people">
+            <div className="hp-people-intro">
+              <h2>Guided by people who care about education</h2>
+              <p>Meet the people who set the direction for our teams and our clients&apos; projects.</p>
+              <Link href="/leadership" className="link-arrow">Meet our leadership <Icon name="arrow" size={16} /></Link>
             </div>
-            <div className="leader-pair" data-count={leaders.length}>
-              {leaders.map((p, i) => <div key={p.id} data-fx="tilt" data-fx-delay={i}><LeadershipProfile person={p} /></div>)}
+            <div className="hp-people-cards" style={{ ["--n" as string]: leaders.length }}>
+              {leaders.map((p) => <LeadershipProfile key={p.id} person={p} />)}
             </div>
           </div>
         </section>
       )}
 
-      {/* Final call — globe */}
-      <section className="h-hero h-final" data-scene="5">
+      {/* FAQ */}
+      <section className="hp-sec" aria-label="Frequently asked questions">
+        <div className="container hp-faq">
+          <div>
+            <h2>Questions we hear often</h2>
+            <p>Straight answers, including what we cannot promise.</p>
+          </div>
+          <Faq items={faqs} />
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section className="hp-sec hp-sec--last" aria-label="Contact us">
         <div className="container">
-          <div className="h-hero-copy" data-fx="title">
-            <p className="eyebrow">Start a conversation</p>
-            <h2 className="h-display">Let&apos;s Build<br />a Stronger<br /><em>Campus Together.</em></h2>
-            <p className="lead">Tell us about your institution, or the course you are looking for.</p>
-            <div className="btn-row">
-              <Link href="/contact" className="btn btn-primary btn-lg">Start a Conversation <Icon name="arrow" size={18} /></Link>
-              <Link href="/courses" className="btn btn-secondary btn-lg">Find a Course</Link>
+          <div className="hp-cta">
+            <div>
+              <h2>Tell us about your campus, or the course you want</h2>
+              <p>Institutions can describe what they want to achieve. Students and parents can ask a counsellor about courses.</p>
+              <div className="btn-row">
+                <Link href="/contact" className="btn btn-primary btn-lg">Start a conversation</Link>
+                <Link href="/courses" className="btn btn-secondary btn-lg">Find a course</Link>
+              </div>
             </div>
+            <ul className="hp-contact">
+              {phone && (
+                <li><a href={`tel:${phone}`}><span><Icon name="phone" size={20} /></span><b>Call us</b><small>{site.phone}</small></a></li>
+              )}
+              {site.whatsapp && (
+                <li><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer"><span><Icon name="whatsapp" size={20} /></span><b>WhatsApp</b><small>{site.phone}</small></a></li>
+              )}
+              {site.email && (
+                <li><a href={`mailto:${site.email}`}><span><Icon name="mail" size={20} /></span><b>Email</b><small>{site.email}</small></a></li>
+              )}
+              {site.address && (
+                <li><div><span><Icon name="pin" size={20} /></span><b>Visit</b><small>{site.address}</small></div></li>
+              )}
+            </ul>
           </div>
         </div>
       </section>

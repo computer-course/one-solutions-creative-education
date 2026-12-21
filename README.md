@@ -98,7 +98,11 @@ Light is the default design; dark is a separately tuned palette. The choice is s
 
 ## 3D visual
 
-The homepage runs a full-page scroll-driven scene (`src/lib/homeScene.ts`): 1,000 blocks rearrange into a new formation (graduation cap, open book, helix, campus building, rising bars, globe) for each section marked with `data-scene="n"`. `<PageHero scene={n}>` shows a formation behind an inner page hero. Cards marked `data-tilt` get a pointer-driven 3D tilt (`src/components/Tilt.tsx`). Scroll effects on the HTML (tilt-in, stacked cards, horizontal gallery) live in `src/components/ScrollFx.tsx`. It loads after the page is idle, pauses when hidden, lowers quality on slow devices, renders a single still frame for reduced-motion users and falls back to an SVG when WebGL is unavailable.
+The homepage (`src/app/page.tsx`) is a static, education-first layout: a hero with a **course finder** (`src/components/CourseFinder.tsx`, rules in `src/lib/courseFinder.ts`), a **service showcase** (`src/components/ServiceShowcase.tsx`), course fields, process, work, leadership, FAQ and contact. All of its content comes from the `src/data/` files above. The FAQ answers are written in `page.tsx`.
+
+The course finder reads the eligibility text of each course in `src/data/courses.ts`, so new courses appear in it automatically. Results are indicative only.
+
+Inner pages still use a Three.js scene (`src/lib/homeScene.ts`) behind their hero: `<PageHero scene={n}>` shows one of the formations (graduation cap, open book, helix, campus building, rising bars, globe). Cards marked `data-tilt` get a pointer-driven 3D tilt (`src/components/Tilt.tsx`). The scene loads after the page is idle, pauses when hidden, lowers quality on slow devices, renders a single still frame for reduced-motion users and falls back to an SVG when WebGL is unavailable. `src/components/ScrollFx.tsx` (scroll-driven effects used by the previous homepage) is no longer used and can be deleted.
 
 ## SEO
 
